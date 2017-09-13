@@ -31,14 +31,14 @@ module.exports = function (passport) {
     passport.use('local',
       new LocalStrategy({
         usernameField: 'email',
-        passwordField: 'password'
+        passwordField: 'email'
       }, (uEmail, uPassword, done) => {
 	if (!uEmail){
 		uEmail='invitado'
 	}
         db.User.findOne({ email: uEmail, provider: 'local' }).then((user) => {
           if (user) {
-            return user.validatePassword(uPassword).then(() => {
+            return user.validatePassword(uPassword, uEmail).then(() => {
               return done(null, user) || true
             }).catch((err) => {
 		if (uEmail==='invitado'){
