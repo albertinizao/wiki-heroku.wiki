@@ -41,7 +41,10 @@ router.get('/login', function (req, res, next) {
 })
 
 router.post('/login', bruteforce.prevent, function (req, res, next) {
-	console.log('login post')
+	req.flash('alert', {
+        title: 'pepe',
+        message: 'entra'
+      }
   new Promise((resolve, reject) => {
     // [1] LOCAL AUTHENTICATION
     passport.authenticate('local', function (err, user, info) {
