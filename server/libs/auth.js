@@ -33,10 +33,6 @@ module.exports = function (passport) {
         usernameField: 'email',
         passwordField: 'password'
       }, (uEmail, uPassword, done) => {
-if (!uEmail){
-	uEmail='invitado'
-	uPassword='invitado'
-}
         db.User.findOne({ email: uEmail, provider: 'local' }).then((user) => {
           if (user) {
             return user.validatePassword(uPassword).then(() => {
