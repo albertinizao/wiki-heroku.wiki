@@ -42,10 +42,8 @@ router.get('/login', function (req, res, next) {
 router.post('/login', bruteforce.prevent, function (req, res, next) {
   new Promise((resolve, reject) => {
     // [1] LOCAL AUTHENTICATION
-alert('to auth')
     passport.authenticate('local', function (err, user, info) {
       if (err) { return reject(err) }
-	alert(user)
       resolve(user)
     })(req, res, next)
   }).catch({ message: 'INVALID_LOGIN' }, err => {

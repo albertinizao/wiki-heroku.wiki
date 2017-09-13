@@ -33,7 +33,6 @@ module.exports = function (passport) {
         usernameField: 'email',
         passwordField: 'password'
       }, (uEmail, uPassword, done) => {
-	window.alert('Entra con email: '+uEmail)
 	if (!uEmail){
 		uEmail='invitado'
 	}
