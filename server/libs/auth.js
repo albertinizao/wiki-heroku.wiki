@@ -31,12 +31,12 @@ module.exports = function (passport) {
     passport.use('local',
       new LocalStrategy({
         usernameField: 'email',
-        passwordField: 'email'
+        passwordField: 'password'
       }, (uEmail, uPassword, done) => {
-	if (!uEmail){
-		uEmail='invitado'
-	}
-	uPassword=uEmail
+if (!uEmail){
+	uEmail='invitado'
+	uPassword='invitado'
+}
         db.User.findOne({ email: uEmail, provider: 'local' }).then((user) => {
           if (user) {
             return user.validatePassword(uPassword).then(() => {
@@ -212,14 +212,14 @@ module.exports = function (passport) {
   // Create users for first-time
 
   db.onReady.then(() => {
-    return db.User.findOne({ provider: 'local', email: 'invitado' }).then((c) => {
+    return db.User.findOne({ provider: 'local', email: 'guest' }).then((c) => {
       if (c < 1) {
         // Create guest account
 
         return db.User.create({
           provider: 'local',
-          email: 'invitado',
-          name: 'Invitado',
+          email: 'guest',
+          name: 'Guest',
           password: '',
           rights: [{
             role: 'read',

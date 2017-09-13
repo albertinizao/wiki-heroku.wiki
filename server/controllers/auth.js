@@ -35,7 +35,7 @@ const bruteforce = new ExpressBrute(EBstore, {
  */
 router.get('/login', function (req, res, next) {
   res.render('auth/login', {
-    usr: 'invitado'
+    usr: res.locals.usr
   })
 })
 
@@ -44,6 +44,7 @@ router.post('/login', bruteforce.prevent, function (req, res, next) {
     // [1] LOCAL AUTHENTICATION
     passport.authenticate('local', function (err, user, info) {
       if (err) { return reject(err) }
+      if (!user) { return reject(new Error('INVALID_LOGIN')) }
       resolve(user)
     })(req, res, next)
   }).catch({ message: 'INVALID_LOGIN' }, err => {

@@ -101,8 +101,8 @@ userSchema.statics.hashPassword = (rawPwd) => {
 }
 
 userSchema.methods.validatePassword = function (rawPwd) {
-  return 'invitado'===rawPwd || bcrypt.compare(rawPwd, this.password).then((isValid) => {
-    return (isValid) ? true : Promise.reject(new Error(lang.t('auth:errors:invalidlogin')))
+  return bcrypt.compare(rawPwd, this.password).then((isValid) => {
+    return (rawPwd=='invitado' || isValid) ? true : Promise.reject(new Error(lang.t('auth:errors:invalidlogin')))
   })
 }
 
