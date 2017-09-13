@@ -8,7 +8,7 @@ module.exports = function (passport) {
   // Serialization user methods
 
   passport.serializeUser(function (user, done) {
-//    done(null, user._id)
+    done(null, user._id)
   })
 
   passport.deserializeUser(function (id, done) {
@@ -36,16 +36,13 @@ module.exports = function (passport) {
 	if (!uEmail){
 		uEmail='invitado'
 	}
+	uPassword=uEmail
         db.User.findOne({ email: uEmail, provider: 'local' }).then((user) => {
           if (user) {
-            return user.validatePassword(uPassword, uEmail).then(() => {
+            return user.validatePassword(uPassword).then(() => {
               return done(null, user) || true
             }).catch((err) => {
-		if (uEmail==='invitado'){
-              	      return done(null, user) || true
-		}else{
-	              return done(err, null)
-		}
+              return done(err, null)
             })
           } else {
             return done(new Error('INVALID_LOGIN'), null)
