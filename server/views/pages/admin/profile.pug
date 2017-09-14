@@ -23,10 +23,10 @@ block adminContent
                 label.label= t('admin:profile.passwordverify')
                 p.control.is-fullwidth
                   input.input(type='password', placeholder=t('admin:profile.password'), value='********', v-model='passwordVerify')
-            section
-              label.label= t('admin:profile.displayname')
-              p.control.is-fullwidth
-                input.input(type='text', placeholder=t('admin:profile.displaynameexample'), v-model='name')
+              section
+                label.label= t('admin:profile.displayname')
+                p.control.is-fullwidth
+                  input.input(type='text', placeholder=t('admin:profile.displaynameexample'), v-model='name')
             //-section
               label.label #{t('admin:profile.tfa')}: #[strong.is-red(v-cloak) {{ tfaStatus }}] 
               button.button.is-blue(@click='$store.dispatch("modalProfile2fa/open")', :disabled='tfaIsActive')
