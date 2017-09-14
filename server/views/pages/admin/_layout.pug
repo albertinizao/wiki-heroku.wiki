@@ -31,10 +31,11 @@ block content
             .sidebar-label
               span= t('nav.account')
             ul.sidebar-menu
-              li
-                a(href='/admin/profile')
-                  i.nc-icon-outline.business_business-contact-86
-                  span= t('nav.myprofile')
+              if user.email != 'invitado'
+                li
+                  a(href='/admin/profile')
+                    i.nc-icon-outline.business_business-contact-86
+                    span= t('nav.myprofile')
               li
                 a(href='/admin/stats')
                   i.nc-icon-outline.ui-3_chart-bars
