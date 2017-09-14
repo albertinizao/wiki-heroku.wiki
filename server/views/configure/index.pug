@@ -221,7 +221,7 @@ html(data-logic='configure')
             //- GIT
             //- ==============================================
 
-            template(v-else-if='state === "git"')
+            template(v-else-if='state != "git"')
               .panel
                 h2.panel-title.is-featured
                   span Git Repository
