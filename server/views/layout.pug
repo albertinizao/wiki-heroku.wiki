@@ -1,6 +1,10 @@
 doctype html
 html
   head
+    style(type='text/css').
+      #root {
+        padding-bottom: 0px !important; 
+      }
     meta(http-equiv='X-UA-Compatible', content='IE=edge')
     meta(charset='UTF-8')
     meta(name='viewport', content='width=device-width, initial-scale=1')
@@ -35,10 +39,3 @@ html
       alert
       main
         block content
-
-    block outside
-style(type="text/css").
-  #root {
-    padding-bottom: 0px;
-  }
-
