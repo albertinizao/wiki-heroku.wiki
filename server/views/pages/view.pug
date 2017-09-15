@@ -60,15 +60,14 @@ block content
                   a(href='/admin')
                     i.nc-icon-outline.ui-1_settings-gear-63
                     span= t('nav.settings')
-              else
-                li
-                  a(href='/login')
-                    i.nc-icon-outline.arrows-1_log-in
-                    span= t('nav.login')
-              li
-                a(href='/logout')
+                  a(href='/logout')
                     i.nc-icon-outline.arrows-1_log-out
                     span= t('nav.logout')
+              else
+                li
+                  a(href='/logout')
+                    i.nc-icon-outline.arrows-1_log-in
+                    span= t('nav.login')
           aside.sidebar-pagecontents
             .sidebar-label
               span= t('sidebar.pagecontents')
